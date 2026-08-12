@@ -9,7 +9,7 @@ const initialSearchState = {
 };
 let activeController = null;
 
-const useRepositoryStore = create((set) => ({
+const useRepositoryStore = create((set, get) => ({
   query: "",
   language: "",
   sort: "stars",
@@ -18,15 +18,20 @@ const useRepositoryStore = create((set) => ({
   perPage: 10,
   ...initialSearchState,
 
-  setQuery: (query) =>
-    set({
-      query,
-    }),
+  setQuery: (query) => set({ query, page: 1 }),
+  setLanguage: (language) => set({ language, page: 1 }),
+  setSort: (sort) => set({ sort, page: 1 }),
+  setOrder: (order) => set({ order, page: 1 }),
 
-  setRepositories: (repositories) =>
+  clearSearch: () => {
+    activeController?.abort();
+    activeController = null;
     set({
-      repositories,
-    }),
+      query: "",
+      page: 1,
+      ...initialSearchState,
+    });
+  },
 
   fetchRepositories: async (debouncedQuery) => {
     if (!debouncedQuery.trim()) {
@@ -38,8 +43,8 @@ const useRepositoryStore = create((set) => ({
     activeController?.abort();
     activeController = new AbortController();
 
+    const { language, sort, order } = get();
     set({ status: "loading", error: "" });
-
 
     console.log("Debounced Query in Store:", debouncedQuery);
 
@@ -47,6 +52,9 @@ const useRepositoryStore = create((set) => ({
       const data = await searchRepositories({
         query: debouncedQuery,
         signal: activeController.signal,
+        language,
+        sort,
+        order,
       });
 
       set({

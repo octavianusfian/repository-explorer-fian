@@ -9,14 +9,19 @@ import {
 } from "../components/StatusPanel";
 import useRepositoryStore from "../store/useRepositoryStore";
 import RepositoryCard from "../components/RepositoryCard";
+import Filters from "../components/Filters";
 
 const HomePage = () => {
   const query = useRepositoryStore((state) => state.query);
   const debouncedQuery = useDebounce(query, 500);
+  const language = useRepositoryStore((state) => state.language);
+  const sort = useRepositoryStore((state) => state.sort);
+  const order = useRepositoryStore((state) => state.order);
+
   const repositories = useRepositoryStore((state) => state.repositories);
   const error = useRepositoryStore((state) => state.error);
   const status = useRepositoryStore((state) => state.status);
-    
+
   const fetchRepositories = useRepositoryStore(
     (state) => state.fetchRepositories,
   );
@@ -25,9 +30,8 @@ const HomePage = () => {
   console.log("Repositories in HomePage:", repositories);
 
   useEffect(() => {
-    console.log("Debounced Query:", debouncedQuery);
     fetchRepositories(debouncedQuery);
-  }, [debouncedQuery, fetchRepositories]);
+  }, [debouncedQuery, language, sort, order, fetchRepositories]);
 
   return (
     <main className="min-h-screen bg-slate-950 px-4 py-8 text-slate-100 sm:px-6 lg:px-8">
@@ -49,7 +53,9 @@ const HomePage = () => {
         <section className="rounded-3xl border border-slate-800 bg-slate-900/40 p-4 shadow-2xl shadow-black/10 sm:p-6">
           <SearchBar />
 
-          <div className="mt-4">{/* <Filters /> */}</div>
+          <div className="mt-4">
+            <Filters />
+          </div>
         </section>
         <section className="mt-8">
           {!query.trim() && status === "idle" && (
