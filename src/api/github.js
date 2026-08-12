@@ -44,3 +44,10 @@ export function searchRepositories({
 
   return request(`/search/repositories?${params.toString()}`, { signal });
 }
+
+export function getRepository(owner, repo, signal) {
+  return request(
+    `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
+    { signal },
+  );
+}
