@@ -40,6 +40,9 @@ const useRepositoryStore = create((set) => ({
 
     set({ status: "loading", error: "" });
 
+
+    console.log("Debounced Query in Store:", debouncedQuery);
+
     try {
       const data = await searchRepositories({
         query: debouncedQuery,

@@ -23,11 +23,12 @@ async function request(path, options = {}) {
   return response.json();
 }
 
-export function searchRepositories(query) {
+export function searchRepositories({ query, signal }) {
+  console.log("Searching repositories with query:", query);
   const params = new URLSearchParams({
     q: query,
     per_page: "10",
   });
 
-  return request(`/search/repositories?${params}`);
+  return request(`/search/repositories?${params}`, { signal });
 }
