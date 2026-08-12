@@ -1,16 +1,45 @@
-# React + Vite
+# Repository Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web app sederhana untuk mencari repository GitHub menggunakan GitHub REST API.
 
-Currently, two official plugins are available:
+## Menjalankan Project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+git clone <repository-url>
+cd repository-explorer
+npm install
+npm run dev
+```
 
-## React Compiler
+Buka URL yang ditampilkan oleh Vite, biasanya:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```text
+http://localhost:5173
+```
 
-## Expanding the ESLint configuration
+## Keputusan Teknis
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* **Vite** digunakan karena setup sederhana dan development server cepat.
+* **Zustand** digunakan untuk mengelola state pencarian, filter, pagination, loading, dan error dengan boilerplate yang minimal.
+* Search menggunakan **debounce 500ms** agar tidak mengirim request API pada setiap ketikan.
+* Menggunakan **AbortController** untuk membatalkan request lama yang sudah tidak relevan.
+* Saya memilih **pagination** dibanding infinite scroll karena lebih sederhana dan jumlah request lebih mudah dikontrol.
+* GitHub API diakses langsung dari frontend karena hanya menggunakan data publik. Trade-off-nya adalah rate limit API lebih terbatas.
+
+## Jika Memiliki Waktu Lebih
+
+Beberapa hal yang ingin saya tambahkan:
+
+* Automated testing dengan Vitest dan React Testing Library.
+* Caching API menggunakan TanStack Query.
+* Search history atau favorite repository.
+* Error handling yang lebih detail.
+* Informasi tambahan seperti contributors dan repository languages.
+
+## Waktu Pengerjaan
+
+Perkiraan waktu yang dihabiskan untuk project ini sekitar **±5 jam**, termasuk development, debugging, responsive styling, dan dokumentasi.
+
+## Tech Stack
+
+React, JavaScript, Vite, Tailwind CSS, Zustand, React Router, dan GitHub REST API.
