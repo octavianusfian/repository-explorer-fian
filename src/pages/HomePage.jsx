@@ -1,6 +1,18 @@
+import { useState } from "react";
 import SearchBar from "../components/SearchBar";
+import { searchRepositories } from "../api/github";
 
 const HomePage = () => {
+  const [query, setQuery] = useState("");
+  const [repositories, setRepositories] = useState([]);
+
+  async function handleSearch() {
+    if (!query.trim()) return;
+
+    const data = await searchRepositories(query);
+    setRepositories(data.items);
+  }
+
   return (
     <main className="min-h-screen bg-slate-950 px-4 py-8 text-slate-100 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
@@ -19,32 +31,27 @@ const HomePage = () => {
         </header>
 
         <section className="rounded-3xl border border-slate-800 bg-slate-900/40 p-4 shadow-2xl shadow-black/10 sm:p-6">
-          <SearchBar />
+          <SearchBar value={query} onChange={(q) => setQuery(q)} />
+          <button
+            className="mt-2 py-2 px-4 bg-white text-black rounded-2xl"
+            onClick={handleSearch}
+          >
+            Cari
+          </button>
           <div className="mt-4">{/* <Filters /> */}</div>
         </section>
         <section className="mt-8">
           <>
             <div className="mb-4 flex items-center justify-between gap-3">
               <p className="text-sm text-slate-400">
-                Menampilkan{" "}
-                <strong className="text-slate-200">
-                  10
-                </strong>{" "}
-                dari sekitar{" "}
-                <strong className="text-slate-200">
-                  50
-                </strong>{" "}
-                hasil
+                Menampilkan <strong className="text-slate-200">10</strong> dari
+                sekitar <strong className="text-slate-200">50</strong> hasil
               </p>
             </div>
 
-            <div className="space-y-3">
-                {/* <RepositoryList /> */}
-            </div>
+            <div className="space-y-3">{/* <RepositoryList /> */}</div>
 
-            <div className="mt-6">
-              {/* <Pagination /> */}
-            </div>
+            <div className="mt-6">{/* <Pagination /> */}</div>
           </>
         </section>
       </div>
