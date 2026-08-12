@@ -23,14 +23,23 @@ async function request(path, options = {}) {
   return response.json();
 }
 
-export function searchRepositories({ query, signal, language, sort, order }) {
+export function searchRepositories({
+  query,
+  signal,
+  language,
+  page,
+  perPage,
+  sort,
+  order,
+}) {
   const searchTerms = [query.trim()];
   if (language) searchTerms.push(`language:${language}`);
   const params = new URLSearchParams({
     q: searchTerms.join(" "),
     sort,
     order,
-    per_page: "10",
+    page: String(page),
+    per_page: String(perPage),
   });
 
   return request(`/search/repositories?${params.toString()}`, { signal });

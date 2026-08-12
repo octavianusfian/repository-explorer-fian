@@ -22,6 +22,7 @@ const useRepositoryStore = create((set, get) => ({
   setLanguage: (language) => set({ language, page: 1 }),
   setSort: (sort) => set({ sort, page: 1 }),
   setOrder: (order) => set({ order, page: 1 }),
+  setPage: (page) => set({ page }),
 
   clearSearch: () => {
     activeController?.abort();
@@ -43,7 +44,7 @@ const useRepositoryStore = create((set, get) => ({
     activeController?.abort();
     activeController = new AbortController();
 
-    const { language, sort, order } = get();
+    const { language, sort, order, page, perPage } = get();
     set({ status: "loading", error: "" });
 
     console.log("Debounced Query in Store:", debouncedQuery);
@@ -55,6 +56,8 @@ const useRepositoryStore = create((set, get) => ({
         language,
         sort,
         order,
+        page,
+        perPage,
       });
 
       set({

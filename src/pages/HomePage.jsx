@@ -10,6 +10,7 @@ import {
 import useRepositoryStore from "../store/useRepositoryStore";
 import RepositoryCard from "../components/RepositoryCard";
 import Filters from "../components/Filters";
+import Pagination from "../components/Pagination";
 
 const HomePage = () => {
   const query = useRepositoryStore((state) => state.query);
@@ -17,6 +18,7 @@ const HomePage = () => {
   const language = useRepositoryStore((state) => state.language);
   const sort = useRepositoryStore((state) => state.sort);
   const order = useRepositoryStore((state) => state.order);
+  const page = useRepositoryStore((state) => state.page);
 
   const repositories = useRepositoryStore((state) => state.repositories);
   const error = useRepositoryStore((state) => state.error);
@@ -31,7 +33,7 @@ const HomePage = () => {
 
   useEffect(() => {
     fetchRepositories(debouncedQuery);
-  }, [debouncedQuery, language, sort, order, fetchRepositories]);
+  }, [debouncedQuery, language, sort, order, page, fetchRepositories]);
 
   return (
     <main className="min-h-screen bg-slate-950 px-4 py-8 text-slate-100 sm:px-6 lg:px-8">
@@ -97,7 +99,9 @@ const HomePage = () => {
                 ))}
               </div>
 
-              <div className="mt-6">{/* <Pagination /> */}</div>
+              <div className="mt-6">
+                <Pagination />
+              </div>
             </>
           )}
         </section>
