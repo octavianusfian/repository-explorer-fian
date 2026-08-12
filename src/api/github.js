@@ -6,8 +6,10 @@ const headers = {
 };
 
 async function request(path, options = {}) {
+  const controller = new AbortController();
   const response = await fetch(`${BASE_URL}${path}`, {
     ...options,
+    signal: controller.signal,
     headers: {
       ...headers,
       ...options.headers,

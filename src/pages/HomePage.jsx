@@ -1,10 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SearchBar from "../components/SearchBar";
 import { searchRepositories } from "../api/github";
+import useDebounce from "../hooks/useDebounce";
 
 const HomePage = () => {
   const [query, setQuery] = useState("");
   const [repositories, setRepositories] = useState([]);
+  const debouncedQuery = useDebounce(query, 500);
+
+  useEffect(() => {
+    if (!debouncedQuery.trim()) return;
+
+    // fetchRepositories();
+  }, [debouncedQuery]);
 
   async function handleSearch() {
     if (!query.trim()) return;
